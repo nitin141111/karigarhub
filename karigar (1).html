@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KarigarHub (कारीगर हब) - Apna Karigar Khojo aur Book Karo</title>
+  <!-- SEO & Google Search Meta Tags -->
+  <meta name="description" content="KarigarHub (कारीगर हब) par poore India ke verified Plumber, Electrician, AC Technician, Mobile Repair, Carpenter, Painter, Halwai, Mechanic aur 25+ categories ke karigar ko apne paas khojein aur turant book karein. Free mein apni Karigar ID banayein!" />
+  <meta name="keywords" content="KarigarHub, karigar booking, plumber near me, electrician near me, AC technician, mobile repair, carpenter, halwai, mistri, karigar id, India" />
+  <meta name="author" content="Nitin Kumar Kushwaha" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#ea580c" />
+  <!-- Open Graph / WhatsApp Preview Tags -->
+  <meta property="og:title" content="KarigarHub (कारीगर हब) - Apna Karigar Khojo aur Book Karo" />
+  <meta property="og:description" content="Plumber, AC Tech, Electrician, Mobile Repair, Halwai aur 25+ categories ke karigar seedhe apne paas book karein!" />
+  <meta property="og:type" content="website" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              orange: '#ea580c',
+              orangeLight: '#fff7ed',
+              indigo: '#4338ca',
+              indigoLight: '#eef2ff',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar hiding for horizontal chip scrolling */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('discover')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-indigo-600 flex items-center justify-center text-white shadow-md">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 leading-none">
+              Karigar<span class="text-orange-600">Hub</span>
+            </div>
+            <div class="text-[11px] font-medium text-indigo-600">कारीगर हब • Bharosemand Seva</div>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+          <button onclick="switchTab('discover')" id="nav-discover" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm">
+            Karigar Khojo
+          </button>
+          <button onclick="switchTab('register')" id="nav-register" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+            + Karigar ID Banao
+          </button>
+          <button onclick="switchTab('bookings')" id="nav-bookings" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+            Meri Bookings
+            <span id="booking-count-badge" class="hidden bg-orange-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+          <button onclick="switchTab('admin')" id="nav-admin" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+            <span>🛡️</span>
+            <span>Admin Panel</span>
+          </button>
+        </nav>
+
+        <!-- Auth / Status Indicator -->
+        <div class="flex items-center gap-2">
+          <span id="connection-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="hidden sm:inline">Live</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Tabs -->
+      <div class="flex md:hidden border-t border-slate-100 py-2 gap-1.5 overflow-x-auto no-scrollbar">
+        <button onclick="switchTab('discover')" id="mnav-discover" class="mnav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm">
+          Karigar Khojo
+        </button>
+        <button onclick="switchTab('register')" id="mnav-register" class="mnav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
+          + ID Banao
+        </button>
+        <button onclick="switchTab('bookings')" id="mnav-bookings" class="mnav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
+          Bookings <span id="mbooking-count-badge" class="hidden ml-1 bg-orange-600 text-white text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+        </button>
+        <button onclick="switchTab('admin')" id="mnav-admin" class="mnav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
+          🛡️ Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== TAB 1: DISCOVER KARIGARS ==================== -->
+    <section id="view-discover" class="animate-fade-in">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-r from-indigo-700 via-indigo-600 to-orange-600 p-6 sm:p-8 text-white shadow-lg mb-6">
+        <div class="max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold mb-3">
+            Aapke Shehar ke Verified Karigar 🛠️
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Plumber, AC Tech, Electrician ya Mobile Repair — Turant Book Karein!
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-indigo-100">
+            Seedhe karigar se judein, rate dekhein aur apne ghar ya dukaan par bharosemand seva paayein.
+          </p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input
+              type="text"
+              id="search-input"
+              oninput="renderKarigars()"
+              placeholder="Karigar ka naam, kaam ya shehar khojein (e.g. Plumber, Indore, Rajesh)..."
+              class="w-full pl-11 pr-4 py-3 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-orange-400 shadow-sm"
+            />
+          </div>
+          <button
+            onclick="findNearbyKarigars()"
+            id="nearby-btn"
+            class="px-4 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm shadow-sm transition-all whitespace-nowrap flex items-center justify-center gap-2 backdrop-blur-sm"
+          >
+            <span>📍</span>
+            <span id="nearby-btn-text">Mere Paas Wale</span>
+          </button>
+          <button
+            onclick="switchTab('register')"
+            class="px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-md transition-all whitespace-nowrap flex items-center justify-center gap-2"
+          >
+            <span>+ Karigar ID Banao</span>
+          </button>
+        </div>
+        <div id="location-status-bar" class="hidden mt-3 text-xs font-semibold text-emerald-100 bg-emerald-600/30 border border-emerald-300/30 rounded-xl px-3.5 py-2 flex items-center justify-between gap-2">
+          <span id="location-status-text">📍 Aapki location mil gayi — sabse paas wale karigar upar dikh rahe hain!</span>
+          <button onclick="clearNearbySort()" class="underline hover:text-white shrink-0">Reset</button>
+        </div>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-sm font-bold text-slate-700">Category chunein:</h2>
+          <span id="karigar-count-text" class="text-xs font-semibold text-slate-500">Loading...</span>
+        </div>
+        <div id="category-chips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Karigar Cards Grid -->
+      <div id="karigars-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Loading Skeletons -->
+        <div class="col-span-full py-12 text-center text-slate-500">
+          <div class="inline-block w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mb-3"></div>
+          <p class="text-sm font-medium">Karigar list load ho rahi hai...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: REGISTER AS KARIGAR ==================== -->
+    <section id="view-register" class="hidden animate-fade-in">
+      <div class="max-w-2xl mx-auto">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-orange-500 to-orange-600 p-6 text-white">
+            <h2 class="text-2xl font-extrabold">Apni Karigar ID Banao</h2>
+            <p class="text-sm text-orange-100 mt-1">
+              Free mein register karein aur apne shehar ke customers se seedhe kaam aur bookings paayein!
+            </p>
+          </div>
+
+          <form id="karigar-form" onsubmit="handleKarigarSubmit(event)" class="p-6 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pura Naam *</label>
+                <input
+                  type="text"
+                  id="k-name"
+                  required
+                  placeholder="e.g. Rajesh Verma"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Kaam / Category *</label>
+                <select
+                  id="k-category"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                >
+                  <option value="">Category chunein</option>
+                  <option value="Plumber">Plumber</option>
+                  <option value="Electrician">Electrician</option>
+                  <option value="AC Technician">AC Technician</option>
+                  <option value="Mobile Repair">Mobile Repair</option>
+                  <option value="Carpenter">Carpenter</option>
+                  <option value="Painter">Painter</option>
+                  <option value="Mechanic">Mechanic</option>
+                  <option value="Bike Mechanic">Bike Mechanic</option>
+                  <option value="RO / Water Purifier">RO / Water Purifier</option>
+                  <option value="CCTV Technician">CCTV Technician</option>
+                  <option value="Appliance Repair">Appliance Repair (Fridge/Washing Machine)</option>
+                  <option value="Raj Mistri (Mason)">Raj Mistri (Mason)</option>
+                  <option value="Welder">Welder</option>
+                  <option value="Tailor (Darzi)">Tailor (Darzi)</option>
+                  <option value="Solar Technician">Solar Technician</option>
+                  <option value="Car Mechanic">Car Mechanic</option>
+                  <option value="Tile / Marble Mistri">Tile / Marble Mistri</option>
+                  <option value="POP / False Ceiling">POP / False Ceiling</option>
+                  <option value="Pest Control">Pest Control</option>
+                  <option value="Sofa / Carpet Cleaning">Sofa / Carpet Cleaning</option>
+                  <option value="Driver">Driver</option>
+                  <option value="Caterer / Halwai">Caterer / Halwai</option>
+                  <option value="Photographer">Photographer</option>
+                  <option value="Beautician / Salon">Beautician / Salon</option>
+                  <option value="Laptop / Computer Repair">Laptop / Computer Repair</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">State (Rajya) *</label>
+                <select
+                  id="k-state"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                >
+                  <option value="">State chunein</option>
+                  <option value="Andhra Pradesh">Andhra Pradesh</option>
+                  <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                  <option value="Assam">Assam</option>
+                  <option value="Bihar">Bihar</option>
+                  <option value="Chhattisgarh">Chhattisgarh</option>
+                  <option value="Delhi">Delhi (NCT)</option>
+                  <option value="Goa">Goa</option>
+                  <option value="Gujarat">Gujarat</option>
+                  <option value="Haryana">Haryana</option>
+                  <option value="Himachal Pradesh">Himachal Pradesh</option>
+                  <option value="Jammu & Kashmir">Jammu & Kashmir</option>
+                  <option value="Jharkhand">Jharkhand</option>
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Kerala">Kerala</option>
+                  <option value="Madhya Pradesh">Madhya Pradesh</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Manipur">Manipur</option>
+                  <option value="Meghalaya">Meghalaya</option>
+                  <option value="Mizoram">Mizoram</option>
+                  <option value="Nagaland">Nagaland</option>
+                  <option value="Odisha">Odisha</option>
+                  <option value="Punjab">Punjab</option>
+                  <option value="Rajasthan">Rajasthan</option>
+                  <option value="Sikkim">Sikkim</option>
+                  <option value="Tamil Nadu">Tamil Nadu</option>
+                  <option value="Telangana">Telangana</option>
+                  <option value="Tripura">Tripura</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="Uttarakhand">Uttarakhand</option>
+                  <option value="West Bengal">West Bengal</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Shehar / Area (City) *</label>
+                <input
+                  type="text"
+                  id="k-city"
+                  list="indian-cities-list"
+                  required
+                  placeholder="Apna shehar ya area likhein (e.g. Delhi, Patna, Indore)"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                />
+                <datalist id="indian-cities-list">
+                  <option value="Mumbai"></option>
+                  <option value="Delhi"></option>
+                  <option value="Bengaluru"></option>
+                  <option value="Hyderabad"></option>
+                  <option value="Ahmedabad"></option>
+                  <option value="Chennai"></option>
+                  <option value="Kolkata"></option>
+                  <option value="Surat"></option>
+                  <option value="Pune"></option>
+                  <option value="Jaipur"></option>
+                  <option value="Lucknow"></option>
+                  <option value="Kanpur"></option>
+                  <option value="Nagpur"></option>
+                  <option value="Indore"></option>
+                  <option value="Thane"></option>
+                  <option value="Bhopal"></option>
+                  <option value="Visakhapatnam"></option>
+                  <option value="Patna"></option>
+                  <option value="Vadodara"></option>
+                  <option value="Ghaziabad"></option>
+                  <option value="Ludhiana"></option>
+                  <option value="Agra"></option>
+                  <option value="Nashik"></option>
+                  <option value="Faridabad"></option>
+                  <option value="Meerut"></option>
+                  <option value="Rajkot"></option>
+                  <option value="Varanasi"></option>
+                  <option value="Srinagar"></option>
+                  <option value="Aurangabad"></option>
+                  <option value="Dhanbad"></option>
+                  <option value="Amritsar"></option>
+                  <option value="Prayagraj"></option>
+                  <option value="Ranchi"></option>
+                  <option value="Howrah"></option>
+                  <option value="Coimbatore"></option>
+                  <option value="Jabalpur"></option>
+                  <option value="Gwalior"></option>
+                  <option value="Vijayawada"></option>
+                  <option value="Jodhpur"></option>
+                  <option value="Madurai"></option>
+                  <option value="Raipur"></option>
+                  <option value="Kota"></option>
+                  <option value="Guwahati"></option>
+                  <option value="Chandigarh"></option>
+                  <option value="Ujjain"></option>
+                  <option value="Noida"></option>
+                  <option value="Gurugram"></option>
+                  <option value="Bhubaneswar"></option>
+                  <option value="Dehradun"></option>
+                  <option value="Udaipur"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Mobile Number *</label>
+                <input
+                  type="tel"
+                  id="k-phone"
+                  required
+                  pattern="[0-9]{10}"
+                  maxlength="10"
+                  placeholder="10-digit number (e.g. 9876543210)"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Experience (Saalon mein) *</label>
+                <input
+                  type="number"
+                  id="k-experience"
+                  required
+                  min="1"
+                  max="50"
+                  placeholder="e.g. 5"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Visit Charge (₹ mein) *</label>
+              <input
+                type="number"
+                id="k-rate"
+                required
+                min="50"
+                max="10000"
+                placeholder="e.g. 250"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Apne Kaam ke Baare mein Likhein</label>
+              <textarea
+                id="k-bio"
+                rows="3"
+                placeholder="Jaise: Sabhi tarah ke AC repair, gas refilling aur installation ka 5 saal ka anubhav..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              ></textarea>
+            </div>
+
+            <label class="flex items-center gap-2.5 text-sm font-medium text-slate-700 cursor-pointer">
+              <input type="checkbox" id="k-available" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+              <span>Abhi kaam ke liye Available hoon</span>
+            </label>
+
+            <button
+              type="submit"
+              id="k-submit-btn"
+              class="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-md transition-colors flex items-center justify-center gap-2"
+            >
+              <span>Karigar ID Save Karein</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MERI BOOKINGS ==================== -->
+    <section id="view-bookings" class="hidden animate-fade-in">
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Meri Bookings</h2>
+          <p class="text-sm text-slate-500">Yahan sabhi live bookings aur unka status dikh raha hai.</p>
+        </div>
+        <button onclick="switchTab('discover')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-colors">
+          + Nayi Booking
+        </button>
+      </div>
+      <div id="bookings-list" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ADMIN PANEL ==================== -->
+    <section id="view-admin" class="hidden animate-fade-in">
+      <!-- Admin Login Screen -->
+      <div id="admin-login-screen" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-slate-800 to-indigo-900 p-6 text-white text-center">
+          <div class="w-12 h-12 rounded-2xl bg-white/10 mx-auto flex items-center justify-center text-2xl mb-3">🛡️</div>
+          <h2 class="text-xl font-extrabold">Admin Panel Login</h2>
+          <p class="text-xs text-slate-300 mt-1">Owner: Nitin Kumar Kushwaha</p>
+        </div>
+        <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Admin PIN Darj Karein</label>
+            <input
+              type="password"
+              id="admin-pin-input"
+              required
+              placeholder="Default PIN: 1234"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-bold tracking-widest text-center focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <p id="admin-login-error" class="hidden text-xs font-semibold text-red-600 mt-1.5 text-center">Galat PIN! Kripya sahi PIN daalein.</p>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition-colors">
+            Unlock Admin Panel
+          </button>
+        </form>
+      </div>
+
+      <!-- Admin Dashboard (Hidden until login) -->
+      <div id="admin-dashboard" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold mb-1">
+              👑 Owner Access
+            </span>
+            <h2 class="text-xl font-extrabold text-slate-900">Nitin Kumar Kushwaha — Admin Dashboard</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleChangePinBox()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+              🔑 Change PIN
+            </button>
+            <button onclick="handleAdminLogout()" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold transition-colors">
+              🔒 Lock / Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- Change PIN Box -->
+        <div id="admin-change-pin-box" class="hidden bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm">
+          <h3 class="text-sm font-extrabold text-slate-900 mb-3">Naya Admin PIN Set Karein</h3>
+          <form onsubmit="handleChangePin(event)" class="flex flex-col sm:flex-row gap-3">
+            <input
+              type="password"
+              id="new-admin-pin"
+              required
+              minlength="4"
+              placeholder="Naya PIN (min 4 digits)"
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <div class="flex gap-2">
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors">
+                PIN Save Karein
+              </button>
+              <button type="button" onclick="toggleChangePinBox()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Summary Stats Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500">Total Karigars</div>
+            <div id="stat-total-karigars" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</div>
+            <div class="text-[11px] text-indigo-600 font-semibold mt-1">Registered IDs</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500">Verified Karigars</div>
+            <div id="stat-verified-karigars" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</div>
+            <div class="text-[11px] text-emerald-600 font-semibold mt-1">Approved by Admin</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500">Total Bookings</div>
+            <div id="stat-total-bookings" class="text-2xl sm:text-3xl font-extrabold text-indigo-700 mt-1">0</div>
+            <div class="text-[11px] text-slate-500 font-semibold mt-1">All time requests</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500">Pending Bookings</div>
+            <div id="stat-pending-bookings" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</div>
+            <div class="text-[11px] text-amber-600 font-semibold mt-1">Action needed</div>
+          </div>
+        </div>
+
+        <!-- Karigar Management Section -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Karigar Management</h3>
+              <p class="text-xs text-slate-500">ID ko Verify/Unverify karein, Available/Busy set karein ya fake ID delete karein.</p>
+            </div>
+            <span id="admin-karigar-badge" class="self-start sm:self-auto px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">0 IDs</span>
+          </div>
+          <div id="admin-karigars-list" class="overflow-x-auto">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Booking Management Section -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Booking Management</h3>
+              <p class="text-xs text-slate-500">Sabhi bookings dekhein, status filter karein aur manage karein.</p>
+            </div>
+            <div id="admin-booking-filters" class="flex flex-wrap gap-1.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+          <div id="admin-bookings-list" class="p-4 space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden animate-fade-in my-auto">
+      <div class="bg-gradient-to-r from-indigo-600 to-indigo-700 px-6 py-4 flex items-center justify-between text-white">
+        <div>
+          <h3 class="text-lg font-extrabold">Karigar Book Karein</h3>
+          <p id="modal-karigar-subtitle" class="text-xs text-indigo-100 mt-0.5"></p>
+        </div>
+        <button onclick="closeBookingModal()" class="p-1.5 rounded-lg hover:bg-white/20 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="p-6 space-y-4">
+        <input type="hidden" id="b-karigar-id" />
+        <input type="hidden" id="b-karigar-name" />
+        <input type="hidden" id="b-karigar-category" />
+        <input type="hidden" id="b-karigar-phone" />
+        <input type="hidden" id="b-karigar-rate" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Aapka Naam *</label>
+            <input type="text" id="b-cust-name" required placeholder="e.g. Amit Sharma" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
+            <input type="tel" id="b-cust-phone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Pura Pata (Address) *</label>
+          <input type="text" id="b-address" required placeholder="House No., Colony, Landmark, City" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Pasandida Date *</label>
+            <input type="date" id="b-date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Samay (Time) *</label>
+            <input type="time" id="b-time" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Kaam / Problem ki Jaankari *</label>
+          <textarea id="b-problem" required rows="2" placeholder="Jaise: AC cooling nahi kar raha hai, gas check karwani hai..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button type="button" onclick="closeBookingModal()" class="flex-1 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition-colors">
+            Cancel
+          </button>
+          <button type="submit" id="b-submit-btn" class="flex-1 py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-md transition-colors">
+            Booking Confirm Karein
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="font-semibold text-slate-700">KarigarHub (कारीगर हब) — Bharat ke Karigaron ka Digital Manch</div>
+      <div>Seedhe Karigar se Judein • Fast &amp; Reliable</div>
+    </div>
+  </footer>
+
+  <!-- Firebase & App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Environment-provided globals
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'karigarhub-default';
+    const rawFirebaseConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : '{}';
+    let firebaseConfig = {};
+    try {
+      firebaseConfig = JSON.parse(rawFirebaseConfig);
+    } catch (e) {
+      firebaseConfig = {};
+    }
+
+    // Check if Firebase is properly configured (needed for live Netlify/external hosting)
+    const isFirebaseConfigured = Boolean(firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId);
+
+    // Initialize Firebase only if configured
+    const app = isFirebaseConfigured ? initializeApp(firebaseConfig) : null;
+    const db = isFirebaseConfigured ? getFirestore(app) : null;
+    const auth = isFirebaseConfigured ? getAuth(app) : null;
+
+    // State
+    let currentUser = null;
+    let allKarigars = [];
+    let allBookings = [];
+    let selectedCategory = 'All';
+    let hasSeeded = false;
+    let isAdminLoggedIn = false;
+    let adminPin = '1234';
+    let adminBookingFilter = 'All';
+    let userLocation = null; // { lat, lng } for sorting nearest karigars
+
+    const CATEGORIES = [
+      { id: 'All', label: 'All', emoji: '✨' },
+      { id: 'Plumber', label: 'Plumber', emoji: '🔧' },
+      { id: 'Electrician', label: 'Electrician', emoji: '⚡' },
+      { id: 'AC Technician', label: 'AC Technician', emoji: '❄️' },
+      { id: 'Mobile Repair', label: 'Mobile Repair', emoji: '📱' },
+      { id: 'Carpenter', label: 'Carpenter', emoji: '🪚' },
+      { id: 'Painter', label: 'Painter', emoji: '🎨' },
+      { id: 'Mechanic', label: 'Mechanic', emoji: '🔩' },
+      { id: 'Bike Mechanic', label: 'Bike Mechanic', emoji: '🏍️' },
+      { id: 'RO / Water Purifier', label: 'RO / Water Purifier', emoji: '💧' },
+      { id: 'CCTV Technician', label: 'CCTV Technician', emoji: '📹' },
+      { id: 'Appliance Repair', label: 'Appliance Repair', emoji: '🧺' },
+      { id: 'Raj Mistri (Mason)', label: 'Raj Mistri (Mason)', emoji: '🧱' },
+      { id: 'Welder', label: 'Welder', emoji: '🔥' },
+      { id: 'Tailor (Darzi)', label: 'Tailor (Darzi)', emoji: '🧵' },
+      { id: 'Solar Technician', label: 'Solar Technician', emoji: '☀️' },
+      { id: 'Car Mechanic', label: 'Car Mechanic', emoji: '🚗' },
+      { id: 'Tile / Marble Mistri', label: 'Tile / Marble Mistri', emoji: '🔲' },
+      { id: 'POP / False Ceiling', label: 'POP / False Ceiling', emoji: '🏠' },
+      { id: 'Pest Control', label: 'Pest Control', emoji: '🪳' },
+      { id: 'Sofa / Carpet Cleaning', label: 'Sofa / Carpet Cleaning', emoji: '🛋️' },
+      { id: 'Driver', label: 'Driver', emoji: '🛞' },
+      { id: 'Caterer / Halwai', label: 'Caterer / Halwai', emoji: '🍲' },
+      { id: 'Photographer', label: 'Photographer', emoji: '📸' },
+      { id: 'Beautician / Salon', label: 'Beautician / Salon', emoji: '💇' },
+      { id: 'Laptop / Computer Repair', label: 'Laptop / Computer Repair', emoji: '💻' },
+    ];
+
+    const SAMPLE_KARIGARS = [
+      {
+        name: 'Rajesh Verma',
+        category: 'Plumber',
+        city: 'Vijay Nagar, Indore',
+        phone: '9826012345',
+        experience: 8,
+        rate: 250,
+        rating: 4.8,
+        available: true,
+        verified: true,
+        lat: 22.7533,
+        lng: 75.8937,
+        bio: 'Bathroom fitting, pipe leakage, motor repair aur water tank installation ke expert. 24x7 emergency service.'
+      },
+      {
+        name: 'Imran Khan',
+        category: 'AC Technician',
+        city: 'MP Nagar, Bhopal',
+        phone: '9893054321',
+        experience: 6,
+        rate: 400,
+        rating: 4.9,
+        available: true,
+        verified: true,
+        lat: 23.2313,
+        lng: 77.4326,
+        bio: 'Split & Window AC installation, gas refilling, foam jet service aur fridge repairing with warranty.'
+      },
+      {
+        name: 'Suresh Yadav',
+        category: 'Mobile Repair',
+        city: 'Rajwada, Indore',
+        phone: '9755098765',
+        experience: 5,
+        rate: 200,
+        rating: 4.7,
+        available: true,
+        verified: false,
+        lat: 22.7177,
+        lng: 75.8545,
+        bio: 'Screen/display replacement, battery change, charging port aur software unlock sabhi brands ke liye.'
+      },
+      {
+        name: 'Deepak Sharma',
+        category: 'Electrician',
+        city: 'Arera Colony, Bhopal',
+        phone: '9425011223',
+        experience: 10,
+        rate: 300,
+        rating: 4.9,
+        available: false,
+        verified: true,
+        lat: 23.2156,
+        lng: 77.4304,
+        bio: 'House wiring, inverter setup, MCB box fitting, fan/cooler repair aur short-circuit fault finding.'
+      },
+      {
+        name: 'Mahesh Vishwakarma',
+        category: 'Carpenter',
+        city: 'Civil Lines, Jabalpur',
+        phone: '9981044556',
+        experience: 12,
+        rate: 350,
+        rating: 4.8,
+        available: true,
+        verified: false,
+        lat: 23.1686,
+        lng: 79.9339,
+        bio: 'Modular kitchen, wooden doors, wardrobe fitting, lock repair aur naya furniture banana.'
+      },
+      {
+        name: 'Pankaj Sahu',
+        category: 'Painter',
+        city: 'Freeganj, Ujjain',
+        phone: '9302077889',
+        experience: 7,
+        rate: 300,
+        rating: 4.6,
+        available: true,
+        verified: false,
+        lat: 23.1765,
+        lng: 75.7885,
+        bio: 'Interior & exterior painting, wall putty, texture design aur waterproofing ka safai se kaam.'
+      }
+    ];
+
+    // Toast Helper (replaces alert())
+    window.showToast = function (message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-600 text-white'
+        : type === 'info'
+          ? 'bg-indigo-600 text-white'
+          : 'bg-emerald-600 text-white';
+
+      toast.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-sm font-semibold flex items-center gap-2 pointer-events-auto animate-fade-in`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    };
+
+    // Tab Switcher
+    window.switchTab = function (tabName) {
+      const views = ['discover', 'register', 'bookings', 'admin'];
+      views.forEach((v) => {
+        const viewEl = document.getElementById(`view-${v}`);
+        if (viewEl) {
+          viewEl.classList.toggle('hidden', v !== tabName);
+        }
+
+        // Desktop nav styling
+        const dBtn = document.getElementById(`nav-${v}`);
+        if (dBtn) {
+          if (v === tabName) {
+            dBtn.className = 'nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm flex items-center gap-1.5';
+          } else {
+            dBtn.className = 'nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
+          }
+        }
+
+        // Mobile nav styling
+        const mBtn = document.getElementById(`mnav-${v}`);
+        if (mBtn) {
+          if (v === tabName) {
+            mBtn.className = 'mnav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm';
+          } else {
+            mBtn.className = 'mnav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700';
+          }
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // Render Category Chips
+    function renderCategoryChips() {
+      const container = document.getElementById('category-chips');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = selectedCategory === cat.id;
+        return `
+          <button
+            onclick="selectCategory('${cat.id}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border flex items-center gap-1.5 ${
+              active
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50'
+            }"
+          >
+            <span>${cat.emoji}</span>
+            <span>${cat.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.selectCategory = function (catId) {
+      selectedCategory = catId;
+      renderCategoryChips();
+      renderKarigars();
+    };
+
+    // Haversine formula to calculate distance in km
+    function calculateDistanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * (Math.PI / 180);
+      const dLon = (lon2 - lon1) * (Math.PI / 180);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * (Math.PI / 180)) *
+          Math.cos(lat2 * (Math.PI / 180)) *
+          Math.sin(dLon / 2) *
+          Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    // Generate Avatar initials and gradient color
+    function getAvatarProps(name, category) {
+      const initials = (name || 'K')
+        .trim()
+        .split(/\s+/)
+        .map((n) => n[0])
+        .slice(0, 2)
+        .join('')
+        .toUpperCase();
+      const gradients = {
+        Plumber: 'from-blue-500 to-cyan-600',
+        Electrician: 'from-amber-500 to-orange-600',
+        'Welder': 'from-yellow-500 to-red-600',
+        'Tailor (Darzi)': 'from-fuchsia-500 to-pink-600',
+        'Solar Technician': 'from-amber-400 to-orange-500',
+        'Car Mechanic': 'from-slate-700 to-zinc-900',
+        'Tile / Marble Mistri': 'from-stone-500 to-neutral-700',
+        'POP / False Ceiling': 'from-sky-400 to-slate-600',
+        'Pest Control': 'from-lime-600 to-green-800',
+        'Sofa / Carpet Cleaning': 'from-teal-400 to-cyan-700',
+        'Driver': 'from-blue-600 to-indigo-800',
+        'Caterer / Halwai': 'from-orange-500 to-red-600',
+        'Photographer': 'from-purple-500 to-indigo-700',
+        'Beautician / Salon': 'from-pink-400 to-fuchsia-600',
+        'Laptop / Computer Repair': 'from-cyan-600 to-indigo-700',
+      };
+      return {
+        initials,
+        gradient: gradients[category] || 'from-indigo-500 to-orange-500',
+      };
+    }
+
+    // City coordinate fallback for major Indian cities (if karigar didn't share GPS)
+    const CITY_COORDS = {
+      indore: { lat: 22.7196, lng: 75.8577 },
+      bhopal: { lat: 23.2599, lng: 77.4126 },
+      jabalpur: { lat: 23.1815, lng: 79.9864 },
+      ujjain: { lat: 23.1765, lng: 75.7885 },
+      gwalior: { lat: 26.2183, lng: 78.1828 },
+      mumbai: { lat: 19.0760, lng: 72.8777 },
+      delhi: { lat: 28.6139, lng: 77.2090 },
+      noida: { lat: 28.5355, lng: 77.3910 },
+      gurugram: { lat: 28.4595, lng: 77.0266 },
+      bengaluru: { lat: 12.9716, lng: 77.5946 },
+      bangalore: { lat: 12.9716, lng: 77.5946 },
+      hyderabad: { lat: 17.3850, lng: 78.4867 },
+      ahmedabad: { lat: 23.0225, lng: 72.5714 },
+      chennai: { lat: 13.0827, lng: 80.2707 },
+      kolkata: { lat: 22.5726, lng: 88.3639 },
+      pune: { lat: 18.5204, lng: 73.8567 },
+      surat: { lat: 21.1702, lng: 72.8311 },
+      jaipur: { lat: 26.9124, lng: 75.7873 },
+      lucknow: { lat: 26.8467, lng: 80.9462 },
+      kanpur: { lat: 26.4499, lng: 80.3319 },
+      nagpur: { lat: 21.1458, lng: 79.0882 },
+      patna: { lat: 25.5941, lng: 85.1376 },
+    };
+
+    // Get coordinates for a karigar (GPS or city fallback)
+    function getKarigarCoords(k) {
+      if (k.lat != null && k.lng != null) return { lat: k.lat, lng: k.lng };
+      const cityStr = (k.city || '').toLowerCase();
+      for (const [key, coords] of Object.entries(CITY_COORDS)) {
+        if (cityStr.includes(key)) return coords;
+      }
+      return null;
+    }
+
+    // Find nearby karigars using browser geolocation
+    window.findNearbyKarigars = function () {
+      const btnText = document.getElementById('nearby-btn-text');
+      if (!navigator.geolocation) {
+        showToast('Aapke browser mein GPS/Location support nahi hai.', 'error');
+        return;
+      }
+      btnText.textContent = 'Khoj raha hai...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          btnText.textContent = 'Nearby ON';
+          document.getElementById('location-status-bar').classList.remove('hidden');
+          showToast('Location mil gayi! Sabse paas wale karigar upar dikh rahe hain. 📍', 'success');
+          renderKarigars();
+        },
+        () => {
+          btnText.textContent = 'Mere Paas Wale';
+          showToast('Location permission deny hui. Aap search box mein apne shehar ka naam likh sakte hain.', 'info');
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    };
+
+    window.clearNearbySort = function () {
+      userLocation = null;
+      document.getElementById('nearby-btn-text').textContent = 'Mere Paas Wale';
+      document.getElementById('location-status-bar').classList.add('hidden');
+      renderKarigars();
+    };
+
+    // Render Karigar Cards
+    window.renderKarigars = function () {
+      const grid = document.getElementById('karigars-grid');
+      const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+
+      const filtered = allKarigars
+        .filter((k) => {
+          const matchesCat = selectedCategory === 'All' || k.category === selectedCategory;
+          const matchesQuery =
+            !query ||
+            (k.name || '').toLowerCase().includes(query) ||
+            (k.category || '').toLowerCase().includes(query) ||
+            (k.city || '').toLowerCase().includes(query) ||
+            (k.bio || '').toLowerCase().includes(query);
+          return matchesCat && matchesQuery;
+        })
+        .map((k) => {
+          const coords = getKarigarCoords(k);
+          const distanceKm = userLocation && coords
+            ? calculateDistanceKm(userLocation.lat, userLocation.lng, coords.lat, coords.lng)
+            : null;
+          return { ...k, distanceKm };
+        })
+        .sort((a, b) => {
+          if (userLocation) {
+            if (a.distanceKm != null && b.distanceKm != null) return a.distanceKm - b.distanceKm;
+            if (a.distanceKm != null) return -1;
+            if (b.distanceKm != null) return 1;
+          }
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+
+      document.getElementById('karigar-count-text').textContent = `${filtered.length} karigar mile`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+            <div class="text-4xl mb-2">🔍</div>
+            <h3 class="text-base font-bold text-slate-800">Koi karigar nahi mila</h3>
+            <p class="text-sm text-slate-500 mt-1">Dusri category ya search keyword try karein, ya apni Karigar ID banayein.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((k) => {
+        const { initials, gradient } = getAvatarProps(k.name, k.category);
+        const safeName = (k.name || '').replace(/'/g, "\\'");
+        const safeCat = (k.category || '').replace(/'/g, "\\'");
+        const safePhone = (k.phone || '').replace(/'/g, "\\'");
+        const verifiedBadge = k.verified
+          ? `<span class="inline-flex items-center gap-0.5 ml-1 px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold align-middle" title="Verified by Admin">✓ Verified</span>`
+          : '';
+        const availBadge = k.available !== false
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Available</span>`
+          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">Busy</span>`;
+        const distanceBadge = k.distanceKm != null
+          ? `<span class="inline-flex items-center gap-1 ml-1 px-2 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-[10px] font-bold">📍 ${k.distanceKm < 1 ? (k.distanceKm * 1000).toFixed(0) + ' m' : k.distanceKm.toFixed(1) + ' km'} door</span>`
+          : '';
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all p-5 flex flex-col justify-between">
+            <div>
+              <!-- Header -->
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${gradient} text-white font-extrabold text-base flex items-center justify-center shadow-sm shrink-0">
+                    ${initials}
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-slate-900 text-base leading-tight">${k.name}${verifiedBadge}</h3>
+                    <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-bold">
+                      ${k.category}
+                    </span>
+                    ${distanceBadge}
+                  </div>
+                </div>
+                ${availBadge}
+              </div>
+
+              <!-- Bio -->
+              <p class="mt-3 text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                ${k.bio || 'Anubhavi aur bharosemand karigar seva.'}
+              </p>
+
+              <!-- Details Grid -->
+              <div class="mt-4 grid grid-cols-2 gap-2 text-xs bg-slate-50 rounded-xl p-3 border border-slate-100">
+                <div class="flex items-center gap-1.5 text-slate-700">
+                  <span>📍</span>
+                  <span class="truncate font-medium">${k.city}</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-slate-700">
+                  <span>⭐</span>
+                  <span class="font-bold">${k.rating || '4.8'}</span>
+                  <span class="text-slate-400">• ${k.experience || 1} yrs</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-slate-700">
+                  <span>📞</span>
+                  <a href="tel:${k.phone}" class="font-medium text-indigo-600 hover:underline">${k.phone}</a>
+                </div>
+                <div class="flex items-center gap-1.5 text-orange-600 font-extrabold">
+                  <span>₹${k.rate || 250}</span>
+                  <span class="text-[11px] font-medium text-slate-500">/ visit</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <button
+              onclick="openBookingModal('${k.id}', '${safeName}', '${safeCat}', '${safePhone}', '${k.rate || 250}')"
+              class="mt-4 w-full py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-1.5"
+            >
+              <span>Book Karigar</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+    };
+
+    // Booking Modal Functions
+    window.openBookingModal = function (id, name, category, phone, rate) {
+      document.getElementById('b-karigar-id').value = id;
+      document.getElementById('b-karigar-name').value = name;
+      document.getElementById('b-karigar-category').value = category;
+      document.getElementById('b-karigar-phone').value = phone;
+      document.getElementById('b-karigar-rate').value = rate;
+      document.getElementById('modal-karigar-subtitle').textContent = `${name} (${category}) • Visit Charge: ₹${rate}`;
+
+      // Default date to today
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('b-date').value = today;
+      document.getElementById('b-time').value = '10:00';
+
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeBookingModal = function () {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    // Handle Karigar Registration Submit
+    window.handleKarigarSubmit = async function (e) {
+      e.preventDefault();
+      if (!currentUser) {
+        showToast('Please wait, connecting to database...', 'info');
+        return;
+      }
+
+      const btn = document.getElementById('k-submit-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Saving...</span>';
+
+      try {
+        let coords = null;
+        if (navigator.geolocation) {
+          coords = await new Promise((resolve) => {
+            navigator.geolocation.getCurrentPosition(
+              (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+              () => resolve(null),
+              { timeout: 4000 }
+            );
+          });
+        }
+
+        const newKarigar = {
+          name: document.getElementById('k-name').value.trim(),
+          category: document.getElementById('k-category').value,
+          state: document.getElementById('k-state').value,
+          city: `${document.getElementById('k-city').value.trim()}${document.getElementById('k-state').value ? ', ' + document.getElementById('k-state').value : ''}`,
+          phone: document.getElementById('k-phone').value.trim(),
+          experience: Number(document.getElementById('k-experience').value) || 1,
+          rate: Number(document.getElementById('k-rate').value) || 250,
+          bio: document.getElementById('k-bio').value.trim(),
+          available: document.getElementById('k-available').checked,
+          verified: false,
+          rating: 4.8,
+          lat: coords ? coords.lat : null,
+          lng: coords ? coords.lng : null,
+          createdBy: currentUser.uid,
+          createdAt: Date.now()
+        };
+
+        if (!isFirebaseConfigured || !db) {
+          allKarigars.unshift({ id: `local-${Date.now()}`, ...newKarigar });
+          renderKarigars();
+          renderAdminDashboard();
+        } else {
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'karigars'), newKarigar);
+        }
+        document.getElementById('karigar-form').reset();
+        showToast('Badhai ho! Aapki Karigar ID live ho gayi hai. 🎉', 'success');
+        selectedCategory = 'All';
+        renderCategoryChips();
+        switchTab('discover');
+      } catch (err) {
+        console.error('Error saving karigar:', err);
+        showToast('ID save karne mein dikkat aayi. Kripya dubara try karein.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Karigar ID Save Karein</span>';
+      }
+    };
+
+    // Handle Booking Submit
+    window.handleBookingSubmit = async function (e) {
+      e.preventDefault();
+      if (!currentUser) {
+        showToast('Database se connect ho raha hai...', 'info');
+        return;
+      }
+
+      const btn = document.getElementById('b-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Booking ho rahi hai...';
+
+      try {
+        const booking = {
+          karigarId: document.getElementById('b-karigar-id').value,
+          karigarName: document.getElementById('b-karigar-name').value,
+          karigarCategory: document.getElementById('b-karigar-category').value,
+          karigarPhone: document.getElementById('b-karigar-phone').value,
+          karigarRate: Number(document.getElementById('b-karigar-rate').value) || 250,
+          customerName: document.getElementById('b-cust-name').value.trim(),
+          customerPhone: document.getElementById('b-cust-phone').value.trim(),
+          address: document.getElementById('b-address').value.trim(),
+          preferredDate: document.getElementById('b-date').value,
+          preferredTime: document.getElementById('b-time').value,
+          problem: document.getElementById('b-problem').value.trim(),
+          status: 'Pending',
+          createdBy: currentUser.uid,
+          createdAt: Date.now()
+        };
+
+        if (!isFirebaseConfigured || !db) {
+          allBookings.unshift({ id: `local-b-${Date.now()}`, ...booking });
+          renderBookings();
+          renderAdminDashboard();
+        } else {
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'bookings'), booking);
+        }
+        document.getElementById('booking-form').reset();
+        closeBookingModal();
+        showToast('Booking confirm ho gayi! "Meri Bookings" mein dekhein. ✅', 'success');
+        switchTab('bookings');
+      } catch (err) {
+        console.error('Error creating booking:', err);
+        showToast('Booking save nahi hui. Dubara try karein.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Booking Confirm Karein';
+      }
+    };
+
+    // Update Booking Status
+    window.updateBookingStatus = async function (bookingId, newStatus) {
+      if (!currentUser) return;
+      try {
+        if (!isFirebaseConfigured || !db) {
+          const item = allBookings.find((b) => b.id === bookingId);
+          if (item) item.status = newStatus;
+          renderBookings();
+          renderAdminDashboard();
+          showToast(`Status updated to ${newStatus}!`, 'success');
+          return;
+        }
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'bookings', bookingId);
+        await updateDoc(ref, { status: newStatus });
+        showToast(`Status updated to ${newStatus}!`, 'success');
+      } catch (err) {
+        console.error('Status update error:', err);
+        showToast('Status update nahi ho saka.', 'error');
+      }
+    };
+
+    // Render Bookings List
+    function renderBookings() {
+      const container = document.getElementById('bookings-list');
+      const dBadge = document.getElementById('booking-count-badge');
+      const mBadge = document.getElementById('mbooking-count-badge');
+
+      const sorted = [...allBookings].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      if (sorted.length > 0) {
+        dBadge.textContent = sorted.length;
+        mBadge.textContent = sorted.length;
+        dBadge.classList.remove('hidden');
+        mBadge.classList.remove('hidden');
+      } else {
+        dBadge.classList.add('hidden');
+        mBadge.classList.add('hidden');
+      }
+
+      if (sorted.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center">
+            <div class="text-4xl mb-2">📋</div>
+            <h3 class="text-base font-bold text-slate-800">Abhi koi booking nahi hai</h3>
+            <p class="text-sm text-slate-500 mt-1 mb-4">Kisi bhi karigar ko search karein aur "Book Karigar" button par click karein.</p>
+            <button onclick="switchTab('discover')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold">
+              Karigar Khojein
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = sorted.map((b) => {
+        const statusStyles = {
+          Pending: 'bg-amber-50 text-amber-700 border-amber-200',
+          Confirmed: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          Completed: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+          Cancelled: 'bg-red-50 text-red-700 border-red-200'
+        };
+        const badgeClass = statusStyles[b.status] || statusStyles.Pending;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-2 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeClass}">
+                  ${b.status}
+                </span>
+                <span class="text-sm font-extrabold text-slate-900">${b.karigarName}</span>
+                <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">${b.karigarCategory}</span>
+                <span class="text-xs font-bold text-orange-600">₹${b.karigarRate} visit</span>
+              </div>
+
+              <div class="text-sm text-slate-700">
+                <span class="font-semibold">Customer:</span> ${b.customerName} (${b.customerPhone})
+              </div>
+              <div class="text-xs text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
+                <span>📅 <strong>${b.preferredDate}</strong> at <strong>${b.preferredTime}</strong></span>
+                <span>📍 ${b.address}</span>
+                <span>📞 Karigar: <a href="tel:${b.karigarPhone}" class="text-indigo-600 font-semibold hover:underline">${b.karigarPhone}</a></span>
+              </div>
+              <div class="text-xs bg-slate-50 border border-slate-100 rounded-lg px-3 py-2 text-slate-700">
+                <strong>Problem:</strong> ${b.problem}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap sm:flex-nowrap gap-2 shrink-0">
+              ${b.status === 'Pending' ? `
+                <button onclick="updateBookingStatus('${b.id}', 'Confirmed')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
+                  Confirm Karein
+                </button>
+              ` : ''}
+              ${b.status !== 'Completed' ? `
+                <button onclick="updateBookingStatus('${b.id}', 'Completed')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors">
+                  Mark Completed
+                </button>
+              ` : `
+                <span class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">Done ✓</span>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== ADMIN PANEL FUNCTIONS ====================
+    window.handleAdminLogin = function (e) {
+      e.preventDefault();
+      const input = document.getElementById('admin-pin-input');
+      const errorBox = document.getElementById('admin-login-error');
+      const enteredPin = input.value.trim();
+
+      if (enteredPin === adminPin) {
+        isAdminLoggedIn = true;
+        errorBox.classList.add('hidden');
+        input.value = '';
+        document.getElementById('admin-login-screen').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        showToast('Swagat hai, Nitin Kumar Kushwaha! Admin Panel unlocked. 👑', 'success');
+        renderAdminDashboard();
+      } else {
+        errorBox.classList.remove('hidden');
+        showToast('Galat PIN! Kripya dubara try karein.', 'error');
+      }
+    };
+
+    window.handleAdminLogout = function () {
+      isAdminLoggedIn = false;
+      document.getElementById('admin-dashboard').classList.add('hidden');
+      document.getElementById('admin-login-screen').classList.remove('hidden');
+      document.getElementById('admin-change-pin-box').classList.add('hidden');
+      showToast('Admin Panel lock kar diya gaya hai.', 'info');
+    };
+
+    window.toggleChangePinBox = function () {
+      document.getElementById('admin-change-pin-box').classList.toggle('hidden');
+    };
+
+    window.handleChangePin = async function (e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const newPin = document.getElementById('new-admin-pin').value.trim();
+      if (newPin.length < 4) {
+        showToast('PIN kam se kam 4 characters ka hona chahiye.', 'error');
+        return;
+      }
+      try {
+        if (!isFirebaseConfigured || !db) {
+          adminPin = newPin;
+          document.getElementById('new-admin-pin').value = '';
+          document.getElementById('admin-change-pin-box').classList.add('hidden');
+          showToast('Naya Admin PIN save ho gaya! 🔑', 'success');
+          return;
+        }
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'admin'), {
+          pin: newPin,
+          owner: 'Nitin Kumar Kushwaha',
+          updatedAt: Date.now()
+        });
+        adminPin = newPin;
+        document.getElementById('new-admin-pin').value = '';
+        document.getElementById('admin-change-pin-box').classList.add('hidden');
+        showToast('Naya Admin PIN save ho gaya! 🔑', 'success');
+      } catch (err) {
+        console.error('PIN update error:', err);
+        showToast('PIN update nahi ho saka.', 'error');
+      }
+    };
+
+    window.toggleKarigarVerify = async function (id, currentStatus) {
+      if (!currentUser) return;
+      try {
+        if (!isFirebaseConfigured || !db) {
+          const item = allKarigars.find((k) => k.id === id);
+          if (item) item.verified = !currentStatus;
+          renderKarigars();
+          renderAdminDashboard();
+          showToast(!currentStatus ? 'Karigar ID Verified ho gayi! ✓' : 'Karigar ID Unverified kar di gayi.', 'success');
+          return;
+        }
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'karigars', id), {
+          verified: !currentStatus
+        });
+        showToast(!currentStatus ? 'Karigar ID Verified ho gayi! ✓' : 'Karigar ID Unverified kar di gayi.', 'success');
+      } catch (err) {
+        console.error('Verify error:', err);
+        showToast('Update nahi ho saka.', 'error');
+      }
+    };
+
+    window.toggleKarigarAvailability = async function (id, currentAvail) {
+      if (!currentUser) return;
+      try {
+        if (!isFirebaseConfigured || !db) {
+          const item = allKarigars.find((k) => k.id === id);
+          if (item) item.available = !currentAvail;
+          renderKarigars();
+          renderAdminDashboard();
+          showToast(!currentAvail ? 'Karigar Available set kiya gaya.' : 'Karigar Busy set kiya gaya.', 'info');
+          return;
+        }
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'karigars', id), {
+          available: !currentAvail
+        });
+        showToast(!currentAvail ? 'Karigar Available set kiya gaya.' : 'Karigar Busy set kiya gaya.', 'info');
+      } catch (err) {
+        console.error('Availability error:', err);
+        showToast('Update nahi ho saka.', 'error');
+      }
+    };
+
+    window.deleteKarigar = async function (id, name) {
+      if (!currentUser) return;
+      try {
+        if (!isFirebaseConfigured || !db) {
+          allKarigars = allKarigars.filter((k) => k.id !== id);
+          renderKarigars();
+          renderAdminDashboard();
+          showToast(`${name} ki ID delete kar di gayi.`, 'info');
+          return;
+        }
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'karigars', id));
+        showToast(`${name} ki ID delete kar di gayi.`, 'info');
+      } catch (err) {
+        console.error('Delete karigar error:', err);
+        showToast('Karigar delete nahi ho saka.', 'error');
+      }
+    };
+
+    window.setAdminBookingFilter = function (status) {
+      adminBookingFilter = status;
+      renderAdminDashboard();
+    };
+
+    window.deleteBooking = async function (id) {
+      if (!currentUser) return;
+      try {
+        if (!isFirebaseConfigured || !db) {
+          allBookings = allBookings.filter((b) => b.id !== id);
+          renderBookings();
+          renderAdminDashboard();
+          showToast('Booking delete kar di gayi.', 'info');
+          return;
+        }
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'bookings', id));
+        showToast('Booking delete kar di gayi.', 'info');
+      } catch (err) {
+        console.error('Delete booking error:', err);
+        showToast('Booking delete nahi ho saki.', 'error');
+      }
+    };
+
+    function renderAdminDashboard() {
+      if (!isAdminLoggedIn) return;
+
+      // Update Summary Stats
+      const totalKarigars = allKarigars.length;
+      const verifiedKarigars = allKarigars.filter((k) => k.verified).length;
+      const totalBookings = allBookings.length;
+      const pendingBookings = allBookings.filter((b) => b.status === 'Pending').length;
+
+      document.getElementById('stat-total-karigars').textContent = totalKarigars;
+      document.getElementById('stat-verified-karigars').textContent = verifiedKarigars;
+      document.getElementById('stat-total-bookings').textContent = totalBookings;
+      document.getElementById('stat-pending-bookings').textContent = pendingBookings;
+      document.getElementById('admin-karigar-badge').textContent = `${totalKarigars} IDs`;
+
+      // Render Karigar Management Table
+      const kList = document.getElementById('admin-karigars-list');
+      const sortedKarigars = [...allKarigars].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      if (sortedKarigars.length === 0) {
+        kList.innerHTML = `<div class="p-8 text-center text-sm text-slate-500">Koi karigar registered nahi hai.</div>`;
+      } else {
+        kList.innerHTML = `
+          <table class="w-full text-left text-xs min-w-[640px]">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3">Karigar</th>
+                <th class="px-4 py-3">City / Phone</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${sortedKarigars.map((k) => {
+                const safeName = (k.name || '').replace(/'/g, "\\'");
+                const isVerified = Boolean(k.verified);
+                const isAvail = k.available !== false;
+                return `
+                  <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="px-4 py-3">
+                      <div class="font-bold text-slate-900">${k.name}</div>
+                      <div class="text-indigo-600 font-semibold">${k.category} • ₹${k.rate}/visit</div>
+                    </td>
+                    <td class="px-4 py-3 text-slate-600">
+                      <div>${k.city}</div>
+                      <div class="font-medium">${k.phone}</div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded-full font-bold text-[10px] border ${isVerified ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-slate-100 text-slate-500 border-slate-200'}">
+                          ${isVerified ? '✓ Verified' : 'Unverified'}
+                        </span>
+                        <span class="px-2 py-0.5 rounded-full font-bold text-[10px] border ${isAvail ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}">
+                          ${isAvail ? 'Available' : 'Busy'}
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <div class="flex items-center justify-end gap-1.5">
+                        <button
+                          onclick="toggleKarigarVerify('${k.id}', ${isVerified})"
+                          class="px-2.5 py-1.5 rounded-lg font-bold text-[11px] transition-colors ${isVerified ? 'bg-slate-100 hover:bg-slate-200 text-slate-700' : 'bg-blue-600 hover:bg-blue-700 text-white'}"
+                        >
+                          ${isVerified ? 'Unverify' : 'Verify'}
+                        </button>
+                        <button
+                          onclick="toggleKarigarAvailability('${k.id}', ${isAvail})"
+                          class="px-2.5 py-1.5 rounded-lg font-bold text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors"
+                        >
+                          ${isAvail ? 'Set Busy' : 'Set Avail'}
+                        </button>
+                        <button
+                          onclick="deleteKarigar('${k.id}', '${safeName}')"
+                          class="px-2.5 py-1.5 rounded-lg font-bold text-[11px] bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 transition-colors"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      // Render Booking Filter Pills
+      const filterStatuses = ['All', 'Pending', 'Confirmed', 'Completed', 'Cancelled'];
+      document.getElementById('admin-booking-filters').innerHTML = filterStatuses.map((st) => {
+        const active = adminBookingFilter === st;
+        return `
+          <button
+            onclick="setAdminBookingFilter('${st}')"
+            class="px-3 py-1 rounded-full text-[11px] font-bold border transition-all ${
+              active
+                ? 'bg-indigo-600 text-white border-indigo-600'
+                : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+            }"
+          >
+            ${st}
+          </button>
+        `;
+      }).join('');
+
+      // Render Admin Bookings List
+      const bList = document.getElementById('admin-bookings-list');
+      const filteredBookings = [...allBookings]
+        .filter((b) => adminBookingFilter === 'All' || b.status === adminBookingFilter)
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      if (filteredBookings.length === 0) {
+        bList.innerHTML = `<div class="py-8 text-center text-sm text-slate-500">Is filter mein koi booking nahi hai.</div>`;
+      } else {
+        bList.innerHTML = filteredBookings.map((b) => {
+          const statusStyles = {
+            Pending: 'bg-amber-50 text-amber-700 border-amber-200',
+            Confirmed: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            Completed: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+            Cancelled: 'bg-red-50 text-red-700 border-red-200'
+          };
+          const badgeClass = statusStyles[b.status] || statusStyles.Pending;
+          return `
+            <div class="rounded-xl border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slate-50/40">
+              <div class="space-y-1 flex-1 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full font-bold border ${badgeClass}">${b.status}</span>
+                  <span class="font-extrabold text-slate-900 text-sm">${b.karigarName}</span>
+                  <span class="text-indigo-600 font-semibold">(${b.karigarCategory})</span>
+                </div>
+                <div class="text-slate-700">
+                  <strong>Customer:</strong> ${b.customerName} (${b.customerPhone}) • <strong>Date:</strong> ${b.preferredDate} ${b.preferredTime}
+                </div>
+                <div class="text-slate-500">${b.address} — <em>${b.problem}</em></div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <select
+                  onchange="updateBookingStatus('${b.id}', this.value)"
+                  class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                >
+                  ${['Pending', 'Confirmed', 'Completed', 'Cancelled'].map((s) =>
+                    `<option value="${s}" ${b.status === s ? 'selected' : ''}>${s}</option>`
+                  ).join('')}
+                </select>
+                <button
+                  onclick="deleteBooking('${b.id}')"
+                  class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold transition-colors"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // Seed sample karigars if Firestore collection is empty
+    async function seedSampleKarigarsIfNeeded() {
+      if (!currentUser || !db || hasSeeded) return;
+      hasSeeded = true;
+      try {
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'karigars');
+        for (let i = 0; i < SAMPLE_KARIGARS.length; i++) {
+          await addDoc(colRef, {
+            ...SAMPLE_KARIGARS[i],
+            createdBy: currentUser.uid,
+            createdAt: Date.now() - i * 1000
+          });
+        }
+      } catch (err) {
+        console.error('Seed error:', err);
+      }
+    }
+
+    // Boot App: Auth FIRST, then Firestore listeners (with fallback for external hosting)
+    async function initApp() {
+      renderCategoryChips();
+
+      if (!isFirebaseConfigured) {
+        // Standalone / Netlify fallback when no Firebase config is provided
+        currentUser = { uid: 'guest-user' };
+        allKarigars = SAMPLE_KARIGARS.map((k, i) => ({
+          id: `sample-${i + 1}`,
+          ...k,
+          createdAt: Date.now() - i * 1000
+        }));
+        allBookings = [];
+        const badge = document.getElementById('connection-badge');
+        if (badge) {
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span class="hidden sm:inline">Demo Mode</span>`;
+          badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200';
+        }
+        renderKarigars();
+        renderBookings();
+        renderAdminDashboard();
+        showToast('Live database connected nahi hai — Demo Mode mein chal raha hai.', 'info');
+        return;
+      }
+
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+      } catch (err) {
+        console.error('Auth error:', err);
+        allKarigars = SAMPLE_KARIGARS.map((k, i) => ({
+          id: `sample-${i + 1}`,
+          ...k,
+          createdAt: Date.now() - i * 1000
+        }));
+        renderKarigars();
+        showToast('Authentication failed. Sample list dikhai ja rahi hai.', 'error');
+        return;
+      }
+
+      if (!currentUser) return;
+
+      // Subscribe to Karigars
+      const karigarsRef = collection(db, 'artifacts', appId, 'public', 'data', 'karigars');
+      onSnapshot(
+        karigarsRef,
+        (snapshot) => {
+          allKarigars = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          if (allKarigars.length === 0 && !hasSeeded) {
+            seedSampleKarigarsIfNeeded();
+          }
+          renderKarigars();
+          renderAdminDashboard();
+        },
+        (error) => {
+          console.error('Karigars listener error:', error);
+          showToast('Karigar data load karne mein error aaya.', 'error');
+        }
+      );
+
+      // Subscribe to Bookings
+      const bookingsRef = collection(db, 'artifacts', appId, 'public', 'data', 'bookings');
+      onSnapshot(
+        bookingsRef,
+        (snapshot) => {
+          allBookings = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderBookings();
+          renderAdminDashboard();
+        },
+        (error) => {
+          console.error('Bookings listener error:', error);
+          showToast('Bookings load karne mein error aaya.', 'error');
+        }
+      );
+
+      // Subscribe to Admin PIN Settings
+      const adminSettingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'admin');
+      onSnapshot(
+        adminSettingsRef,
+        (snap) => {
+          if (snap.exists() && snap.data().pin) {
+            adminPin = String(snap.data().pin);
+          }
+        },
+        (error) => {
+          console.error('Admin settings listener error:', error);
+        }
+      );
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
